@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        nav {
+            display: flex;
+            justify-content: space-around;
+            background-color: #ffffff;
+            border-bottom: 2px solid #ddd;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        nav a {
+            text-decoration: none;
+            color: #6a737b;
+            font-weight: bold;
+            padding: 5px 10px;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #007BFF;
+        }
+        a{
+            cursor: pointer;
+        }
+        h1 {
+            text-align: center;
+            color: #444;
+            margin-top: 20px;
+        }
+        form {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        form input[type="text"] {
+            margin: 0 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 300px;
+        }
+        form button, form input[type="submit"] {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        form input[type="text"], form select {
+            margin: 0 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 300px;
+        }
+        form button:hover, form input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+        table {
+            width: 90%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+            width: 10px;
+        }
+        th {
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">Log Upload</a>
+            <a href="{{ url_for('log_display') }}" style="color: #007BFF;">Log Display</a>
+            <a href="{{ url_for('graphs')}}">Graphs And Plots</a>
+        </nav>
+    </header>
+    <h1>LOG DISPLAY</h1>
+    {% if mode=="Apache" %}
+    <form action="{{url_for("filter")}}" method="POST">
+        FROM:<input type ="text" id="from" name="from" placeholder="From Date (SUN MM DD XX:XX:XX YYYY)">
+        TO:<input type="text" id="to" name="to" placeholder="TO date (SUN MM DD XX:XX:XX YYYY)">
+        <button type="submit">Submit</button>
+    </form>
+    <form action="{{url_for("tablefilter")}}" method="POST">
+        Filter:
+        <select id="level" name="level" >
+            <option value="All" selected>All</option>
+            <option value="notice">notice</option>
+            <option value="error">error</option>
+        </select>
+        <select id="eventid" name="eventid">
+            <option value="All" selected>All</option>
+            <option value="E1">E1</option>
+            <option value="E2">E2</option>
+            <option value="E3">E3</option>
+            <option value="E4">E4</option>
+            <option value="E5">E5</option>
+            <option value="E6">E6</option>
+        </select>
+        <button type="submit">Submit</button>
+    </form>
+    {% endif %}
+    {% if mode=="Android" %}
+    <form action="{{url_for("filter")}}" method="POST">
+        FROM:<input type ="text" id="from" name="from" placeholder="From Date (MM-DD,HH:MM:SS)">
+        TO:<input type="text" id="to" name="to" placeholder="TO date (MM-DD,HH:MM:SS)">
+        <button type="submit">Submit</button>
+    </form>
+    <form action="{{url_for('tablefilter_android')}}" method="POST">
+        Filter:
+        <select id="level" name="level" >
+            <option value="All" selected>All</option>
+            <option value="V">V</option>
+            <option value="E">E</option>
+            <option value="I">I</option>
+            <option value="W">W</option>
+            <option value="D">D</option>
+        </select>
+        <input type="text" id="eventid" name="eventid" placeholder="Event ID">
+    <!-- components are {'NotificationManager', 'PhoneStatusBar', 'MediaPlayer', 'WifiController', 'DeviceIdleController', 'KeyguardUpdateMonitor', 'PhoneInterfaceManager', 'TelephonyManager', 'ActivityManager', 'WifiService', 'StackScrollAlgorithm', 'PowerManagerService', 'TextView', 'PanelView', 'DisplayManagerService', 'AlarmManager', 'AudioManager', 'WindowManager', 'DisplayPowerController'} -->
+        <select id="component" name="component">
+            <option value="All" selected>All</option>
+            <option value="NotificationManager">NotificationManager</option>
+            <option value="PhoneStatusBar">PhoneStatusBar</option>
+            <option value="MediaPlayer">MediaPlayer</option>
+            <option value="WifiController">WifiController</option>
+            <option value="DeviceIdleController">DeviceIdleController</option>
+            <option value="KeyguardUpdateMonitor">KeyguardUpdateMonitor</option>
+            <option value="PhoneInterfaceManager">PhoneInterfaceManager</option>
+            <option value="TelephonyManager">TelephonyManager</option>
+            <option value="ActivityManager">ActivityManager</option>
+            <option value="WifiService">WifiService</option>
+            <option value="StackScrollAlgorithm">StackScrollAlgorithm</option>
+            <option value="PowerManagerService">PowerManagerService</option>
+            <option value="TextView">TextView</option>
+            <option value="PanelView">PanelView</option>
+            <option value="DisplayManagerService">DisplayManagerService</option>
+            <option value="AlarmManager">AlarmManager</option>
+            <option value="AudioManager">AudioManager</option>
+            <option value="WindowManager">WindowManager</option>
+            <option value="DisplayPowerController">DisplayPowerController</option>
+        </select>
+        <button type="submit">Submit</button>
+    </form>
+    {% endif %}
+    <form method="GET" action="/download">
+        <input type="submit" value="Download CSV File">
+    </form>
+    <table>
+        {% if mode=="Apache" %}
+        <thead>
+            <tr>
+                <th>Line Id</th>
+                <th>Time</th>
+                <th><a href="{{url_for("sort_level")}}">Level</a></th>
+                <th>Content</th>
+                <th><a href="{{url_for("sort_eventid")}}">Event Id</a></th>
+                <th>Event Template</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for line in lines %}
+            {% set _line = line.split(",") %}
+            <tr>
+                <td>{{ _line[0] }}</td>
+                <td>{{ _line[1] }}</td>
+                <td>{{ _line[2] }}</td>
+                <td>{{ _line[3] }}</td>
+                <td>{{ _line[4] }}</td>
+                <td>{{ _line[5] }}</td>
+            </tr>
+            {% endfor %}
+        {% endif %}
+        {% if mode=="Android" %}
+        <thead>
+            <tr>
+                <th class="col1">Line ID</th>
+                <th class="col2">Date</th>
+                <th class="col3">Time</th>
+                <th class="col4">PID</th>
+                <th class="col5">TID</th>
+                <th class="col6"><a href="{{url_for('sort_level_android')}}">Level</a></th>
+                <th class="col7"><a href="{{url_for('sort_component')}}">Component</a></th>
+                <th class="col8">Content</th>
+                <th class="col9"><a href="{{url_for('sort_eventid_android')}}">Event ID</a></th>
+                <th class="col10">Event Template</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for line in lines %}
+            {% set _line = line.split(",") %}
+            <tr>
+                <td>{{ _line[0] }}</td>
+                <td>{{ _line[1] }}</td>
+                <td>{{ _line[2] }}</td>
+                <td>{{ _line[3] }}</td>
+                <td>{{ _line[4] }}</td>
+                <td>{{ _line[5] }}</td>
+                <td>{{ _line[6] }}</td>
+                <td>{{ _line[7] }}</td>
+                <td>{{ _line[8] }}</td>
+                <td>{{ _line[9] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        {% endif %}        
+    </table>
+</body>
+</html>

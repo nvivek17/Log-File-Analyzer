@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        nav {
+            display: flex;
+            justify-content: space-around;
+            background-color: #ffffff;
+            border-bottom: 2px solid #ddd;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        nav a {
+            text-decoration: none;
+            color:#6a737b;
+            font-weight: bold;
+            padding: 5px 10px;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #007BFF;
+        }
+        h1 {
+            text-align: center;
+            color: #444;
+            margin-top: 20px;
+        }
+        form {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        form input[type="text"] {
+            margin: 0 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 300px;
+        }
+        form button, form input[type="submit"] {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        form button:hover, form input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+        table {
+            width: 90%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        p{
+            text-align: center;
+            color: #444;
+            margin-top: 20px;
+        }
+        .drag_drop{
+            width: 100%;
+            position: relative;
+            font-size: 18px;
+        }
+        #drag_drop{
+            display: flex;
+            justify-content: center;
+            width: 80%;
+            height: 200px;
+            border: 2px solid #007BFF;
+            border-radius: 10px;
+            text-align: center;
+            padding-top: 70px;
+            margin: 20px auto;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        #drag_drop #_files{
+            width: inherit;
+            height: inherit;
+            opacity: 0;
+        }
+        #note{
+            position: relative;
+            left: 20px;
+        }
+        #big-button{
+            position: relative;
+            height: 50px;
+            top: 320px;
+            right: 50%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" style="color: #007BFF;text-emphasis:underline">Log Upload</a>
+            <a href="{{ url_for('log_display')}}">Log Display</a>
+            <a href="{{ url_for('graphs') }}">Graphs And Plots</a>
+        </nav>
+    <div class="center">
+        <h1>Upload your log files here</h1>
+        <form method="POST" action="/run-script" enctype="multipart/form-data">
+            <input type="file" name="file" accept=".log" multiple="multiple">
+            <input type="submit" value="Upload">
+            <p id="note">Note: The file should be in .log format.</p>
+        </form>
+    </div>
+    <p>Or drag and drop your log files here:</p>
+    <!-- create a form to submit the input file uploaded in in below -->
+    <form method="POST" action="/run-script" enctype="multipart/form-data">
+        <div id="drag_drop">        
+            <input type="file" name="_files" id="_files" onchange="_display()" accept=".log" multiple="multiple">
+            <span id="drag_drop_text"></span>
+        </div>
+        <input type="submit" id="big-button" value="Upload">
+    </form>
+    <script>
+        var drag_drop = document.getElementById("drag_drop");
+        var drag_drop_text = document.getElementById("drag_drop_text");
+        var _files = document.getElementById("_files");
+
+        function _display() {
+            var fileList = _files.files;
+            var fileNames = Array.from(fileList).map(file => file.name).join(", ");
+            drag_drop_text.innerHTML = fileNames || "Drag and drop files here or click to upload";
+        }
+        drag_drop.addEventListener("click", function() {
+            _files.click();
+        });       
+    </script>
+</body>    
+</html>

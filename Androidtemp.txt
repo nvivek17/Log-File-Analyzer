@@ -1,0 +1,166 @@
+\*\*\* register callback for .*@.*
+\*\*\* unregister callback for .*@.*
+\*\*\* unregister callback for null
+"\[HSM\] stayAwake false uid: .*
+\[PhoneIntfMgr\] getDataEnabled: subId=.* phoneId=.*
+\[PhoneIntfMgr\] getDataEnabled: subId=.* retVal=true
+.*: .* cannot be cast to .*$Token
+.*: Must execute in UI
+abandonAudioFocus
+"acquire lock=.*
+"Acquiring suspend blocker ""PowerManagerService.WakeLocks""."
+ACTION_BATTERY_CHANGED AMP: .*; Volt: .*
+ACTION_BATTERY_CHANGED pluggedType: .*
+"ACTIVITY check resid: .*
+"ActivityManagerService
+"ActivityRecord info: ActivityInfo{.* .*}
+addNotification key=.*\|.*\|.*\|null\|.*
+"animateCollapsePanels:flags=.*
+"animateCollapsePanels:flags=.*
+"animateCollapsePanels:flags=.*
+"Animating brightness: target=.*
+"Application requested orientation .*
+applyOptionsLocked: Unknown animationType=.*
+ApStaDisabledState what=.*
+Bad activity token: .*@.*
+battery changed pluggedType: .*
+cancelAutohide
+"cancelNotification
+"cancelNotification
+"cancelNotificationLocked called
+"cancelNotificationLocked
+cancelNotificationLocked:.*\|.*\|.*\|null\|.*
+"cancelNotificationWithTag pid .*
+cancelPeek: false
+ChargingSpeed  Wattage: .* ST: .* --> .*
+cleanUpApplicationRecord -- .*
+"cleanUpApplicationRecordLocked
+"cleanUpApplicationRecordLocked
+closeQs
+DefaultState what=.*
+Destroying surface Surface(name=.*) called by .*
+disable: < expand icons* alerts system_info* back home recent clock navigationbar search quick_settings >
+disable: < expand ICONS* alerts SYSTEM_INFO* back home recent clock navigationbar search quick_settings >
+enqueueNotificationInternal: n.getKey = .*
+enqueueNotificationInternal: pkg=.* id=.* notification=Notification(pri=.* contentView=null vibrate=\[.*\] sound=null tick defaults=.* flags=.* color=.* category=msg vis=PRIVATE)
+enqueueNotificationInternal: pkg=.* id=.* notification=Notification(pri=.* contentView=null vibrate=\[.*\] sound=null tick defaults=.* flags=.* color=.* vis=PRIVATE)
+"flingToHeight: vel=.*..*
+"flingToHeight: vel=.*..*
+getAllCellInfo is blocked by permission manager . callingPackage = .*
+getCellLocation is blocked by permission manager uid:.* pid:.*
+getDevicesForStream  streamType: .*
+getLastAudibleStreamVolume  treamType: .*
+getMode...
+getNeighboringCellInfo calling app is .*
+"getRecentTasks: num=.*
+getRecentTasks: topActivity=ComponentInfo{.*.*..*}
+getRingerMode...
+getRingtonePlayer...
+getRunningAppProcesses: caller .* does not hold REAL_GET_TASKS; limiting output
+getStreamVolume  treamType: .*
+getTasks: caller .* does not hold REAL_GET_TASKS; limiting output
+handleBatteryUpdate
+handleTimeUpdate
+HBM brightnessIn =.*
+HBM brightnessOut =.*
+instantCollapse
+"interceptKeyBeforeQueueing: key .* 
+interceptKeyTq keycode=.* interactive=true keyguardActive=false policyFlags=.* down false canceled false
+interceptKeyTq keycode=.* interactive=true keyguardActive=false policyFlags=.* down true canceled false
+isBluetoothA2dpOn...
+isBluetoothScoOn...
+isMusicActive...
+isSimPinSecure mSimDatas is null or empty
+isWiredHeadsetOn...
+Killing .*:.*.* (adj .*): empty for .*
+logNotificationVisibilityChanges runInThread over
+logNotificationVisibilityChanges runInThread start
+makeExpandedInvisible: mExpandedVisible=false
+makeExpandedInvisible: mExpandedVisible=true
+Marking notification as seen .*\|.*\|.*\|null\|.*
+mHeadsUpExistenceChangedRunnable
+mVisiblity.getValue is false
+"new Process app=ProcessRecord{.* .*:.*:qzone.*}
+"notifyUiVisibilityChanged:vis=.*
+onExpandingFinished
+onExpandingStarted
+"onInterceptTouchEvent MotionEvent { action=ACTION_DOWN
+"onInterceptTouchEvent MotionEvent { action=ACTION_UP
+onNotificationClick called
+onNotificationExpansionChanged called
+onNotificationVisibilityChanged called
+"onReceive
+"onTouchEvent::.*
+onTrackingStarted
+onTrackingStopped: true
+"orientation change is complete
+"overlapAmount:.*..*
+Pid:.* MediaPlayer destructor
+playSoundEffect   effectType: .*
+"printFreezingDisplayLogsopening app wtoken = AppWindowToken{.* token=Token{.* ActivityRecord{.* u0 .*/..* t761}}}
+Process .*:qzone (pid .*) has died
+querySoundEffectsEnabled...
+"ready=true
+received broadcast .*
+Received TIME_TICK alarm; rescheduling
+RefreshBatteryInfo isBatteryLow: .*
+registerCallback not in UI.
+"release:lock=.*
+"Releasing suspend blocker ""PowerManagerService.WakeLocks""."
+remove(PendingIntent{.*: PendingIntentRecord{.* .* broadcastIntent}}) changed bounds; rebatching
+removeNotification:.*\|.*\|.*\|null\|.*
+removeNotificationChildren
+resumeSuspendedAutohide
+"rotationForOrientationLw(orient=.*
+schedulePeek
+scheduleTimeTickEvent triggerAtTime = .*
+Scheduling restart of crashed service .*..* in .*
+Screen frozen for .* due to Window{.* u0 .*..*}
+"sending alarm Alarm{.* type .* when .* PendingIntent{.*: PendingIntentRecord{.* .* broadcastIntent}}}
+"sending alarm Alarm{.* type .* when .* PendingIntent{.*: PendingIntentRecord{.* android broadcastIntent}}}
+Sending non-protected broadcast .* from system .*:.* pkg .*
+"setDataSource(.*
+setLightsOn(true)
+setSpeakerphoneOn  on: true
+setSpeakerphoneOn on:true
+"setSystemUiVisibility vis=.* mask=.* oldVal=.* newVal=.* diff=.* fullscreenStackVis=.* dockedStackVis=.*
+setWiredDeviceConnectionState  type: .*  state: .*
+shouldBlockLocation  ret:false
+shouldBlockLocation  ret:true
+shouldBlockLocation running ...
+Skipping AppWindowToken{.* token=Token{.* ActivityRecord{.* u0 .*}}} -- going to hide
+"Skipping
+"Skipping
+"Skipping
+"Skipping
+"Skipping
+"Start dump
+Start proc .*:.*:qzone.* for service .*..*
+START u0 {act=.* cat=\[.*\] flg=.* cmp=.* bnds=.*} from uid .* on display .*
+START u0 {act=.* flg=.* cmp=.* (has extras)} from uid .* on display .*
+START u0 {flg=.* cmp=.* (has extras)} from uid .* on display .*
+startActivity called from non-Activity context; forcing Intent.FLAG_ACTIVITY_NEW_TASK for: Intent { flg=.* cmp=.* (has extras) }
+startAnimation begin
+startAnimation end
+"state.clipTopAmount:.*
+stopWifiDisplayScanLocked mWifiDisplayScanRequestCount=.*
+stopWifiDisplayScanLocked record.mWifiDisplayScanRequested=false
+suspendAutohide
+"Taking screenshot from Surface with crop:\[Rect(.*
+The change in focus caused us to need to do a layout begin
+The change in focus caused us to need to do a layout end
+Unable to start service Intent { act=.* cmp=.*..* } U=.*: not found
+unregisterAudioFocusListener...
+updateChargingLocked: charging=false
+"updateClipping isOverlap:false
+"updateClipping isOverlap:true
+updateDimmedActivatedHideSensitive overlap:false
+updateDimmedActivatedHideSensitive overlap:true
+"updateIsPoweredLocked: wasPowered=false
+"updateLightsLocked
+"updateLightsLocked
+"updateLightsLocked
+"updateNotificationShade: total=.*
+"userActivityNoUpdateLocked: eventTime=.*
+visible is .*
+visible is .* gt .*

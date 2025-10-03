@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        nav {
+            display: flex;
+            justify-content: space-around;
+            background-color: #ffffff;
+            border-bottom: 2px solid #ddd;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        nav a {
+            text-decoration: none;
+            color: #6a737b;
+            font-weight: bold;
+            padding: 5px 10px;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #007BFF;
+        }
+        h1 {
+            text-align: center;
+            color: #444;
+            margin-top: 20px;
+        }
+        form {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        form input[type="text"] {
+            margin: 0 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 300px;
+        }
+        form button, form input[type="submit"] {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        form button:hover, form input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+        img {
+            display: block;
+            margin: 20px auto;
+            max-width: 90%;
+            height: auto;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #ffffff;
+            border-top: 2px solid #ddd;
+            margin-top: 20px;
+        }
+        span{
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">Log Upload</a>
+            <a href="{{ url_for('log_display') }}">Log Display</a>
+            <a href="{{ url_for('graphs')}}" style="color: #0056b3;">Graphs And Plots</a>
+        </nav>
+    </header>
+    <h1>Graphs and Plots</h1>
+    <form action="/filter" method="POST">
+        FROM:<input type ="text" id="from" name="from" placeholder="From Date (SUN MM DD XX:XX:XX YYYY)">
+        TO:<input type="text" id="to" name="to" placeholder="TO date (SUN MM DD XX:XX:XX YYYY)">
+        <button type="submit">Submit</button>
+    </form>
+    <img src="/static/line_chart.png" alt="Line Chart" style="width: 100%; height: auto;">
+    <form method="GET" action="/download_line">
+        <input type="submit" value="Download Line Chart">
+    </form>
+    <img src="/static/bar_chart.png" alt="Bar Chart" style="width: 100%; height: auto;">
+    <form method="GET" action="/download_bar">
+        <input type="submit" value="Download Bar Chart">
+    </form>
+    {% if mode=="Android" %}
+    <img src="/static/bar_chart1.png" alt="Bar Chart" style="width: 100%; height: auto;">
+    <form method="GET" action="/download_bar1">
+        <input type="submit" value="Download Bar Chart">
+    </form>
+    {% endif %}
+    <img src="/static/pie_chart.png" alt="Pie Chart" style="width: 100%; height: auto;">
+    <form method="GET" action="/download_pie">
+        <input type="submit" value="Download Pie Chart">
+    </form>
+    <h2>Not enough plots Create your own</h2>
+    Note:You can access the data only from the current filtered data.
+    <br>
+    {% if mode=="Apache" %}
+    <span>You can use "level" to access an array which stores level,same goes for "time" and "eventid" in order of their timestamp.</span>
+    {% endif %}
+    {% if mode=="Android" %}
+    <span>You can use "level" to access an array which stores level,same goes for "time","component" and "eventid" in order of their timestamp.</span>
+    {% endif %}
+    Note:Don't use plt.show(),the plot will appear even without it.
+    {% if custom=="True" %}
+    <img src="/static/custom_chart.png" alt="Custom Plot" style="width: 100%; height: auto;">
+    <form method="GET" action="/download_custom">
+        <input type="submit" value="Download Custom Plot">
+    </form>
+    {% endif %}
+    <form method="POST" action="/create">
+        <textarea name="code" rows="5" cols="5" placeholder="Enter your code here..."></textarea>
+        <button type="submit">Create Plot</button>
+    </form>
+   
+
+</body>
+</html>
